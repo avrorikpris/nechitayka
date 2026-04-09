@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нечитайка — Твой гид в мире книг</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css&quot; rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&family=Inter:wght@300;400;600&display=swap');
+        
+        :root {
+            --accent: #f43f5e;
+            --bg: #0a0a0a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        .heading-font { font-family: 'Unbounded', sans-serif; }
+
+        .glass {
+            background: rgba(23, 23, 23, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-main {
+            background: #f43f5e;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-main:hover {
+            box-shadow: 0 0 20px rgba(244, 63, 94, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .hidden-section { display: none; }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center p-6">
+
+    <!-- Header -->
+    <header class="w-full max-w-lg text-center my-12 fade-in">
+        <h1 class="heading-font text-3xl md:text-4xl font-bold tracking-tighter text-rose-500 mb-2">
+            НЕЧИТАЙКА
+        </h1>
+        <p class="text-slate-500 text-sm font-light italic">Проект о том, как полюбить классику в 2026 году</p>
+    </header>
+
+    <main class="w-full max-w-lg flex-grow">
+        
+        <!-- Main Quiz Card -->
+        <section id="main-card" class="glass rounded-[2rem] p-8 shadow-2xl relative overflow-hidden">
+            
+            <!-- Quiz Start State -->
+            <div id="quiz-start">
+                <div class="mb-8">
+                    <span class="text-[10px] bg-rose-500/10 text-rose-400 px-3 py-1 rounded-full uppercase tracking-widest font-bold">Интерактив</span>
+                    <h2 class="text-2xl font-bold mt-4 mb-3">Найди свою "ту самую" книгу</h2>
+                    <p class="text-slate-400 text-sm leading-relaxed">Классика — это не скучно, если знать, что искать. Пройди быстрый тест, и мы определим твой литературный вайб.</p>
+                </div>
+                <button onclick="startQuiz()" class="w-full py-5 btn-main rounded-2xl font-bold uppercase tracking-widest text-xs text-white">
+                    Запустить тест
+                </button>
+            </div>
+
+            <!-- Quiz Active State -->
+            <div id="quiz-active" class="hidden-section">
+                <div class="flex justify-between items-center mb-8">
+                    <span id="q-counter" class="text-[10px] text-slate-500 font-bold uppercase tracking-widest text-rose-500">Вопрос 1 / 5</span>
+                    <div class="w-20 h-1 bg-slate-800 rounded-full">
+                        <div id="progress" class="h-full bg-rose-500 rounded-full transition-all duration-500" style="width: 20%"></div>
+                    </div>
+                </div>
+                <h3 id="q-text" class="text-lg font-semibold mb-8 leading-tight">...</h3>
+                <div id="options" class="space-y-3">
+                    <!-- Options injected via JS -->
+                </div>
+            </div>
+
+            <!-- Quiz Result State -->
+            <div id="quiz-result" class="hidden-section fade-in">
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-rose-500/20 text-rose-500 rounded-2xl flex items-center justify-center text-2xl mb-6">
+
+
+<i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 id="res-title" class="text-2xl font-bold mb-3 heading-font tracking-tighter"></h3>
+                    <p id="res-desc" class="text-slate-400 text-sm mb-8 leading-relaxed"></p>
+                    
+                    <div class="w-full bg-black/40 border border-white/5 rounded-2xl p-6 text-left mb-8">
+                        <span class="text-[10px] uppercase text-rose-500 font-bold mb-4 block tracking-widest">Твой стартовый набор:</span>
+                        <ul id="res-books" class="space-y-4">
+                            <!-- Books injected via JS -->
+                        </ul>
+                    </div>
+
+                    <button onclick="location.reload()" class="text-slate-600 text-[10px] uppercase font-bold tracking-widest hover:text-rose-500 transition-colors">Перезапустить</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Advice Section (Only visible after result) -->
+        <section id="advice-section" class="hidden-section mt-12 space-y-4 fade-in">
+            <h2 class="heading-font text-[10px] uppercase text-slate-500 tracking-[0.3em] ml-4 mb-6">Памятки для тебя</h2>
+            
+            <div class="glass rounded-2xl p-5 border-l-4 border-rose-500">
+                <h4 class="text-sm font-bold mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-couch text-rose-500"></i> Чит-код на комфорт
+                </h4>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Поставь таймер на <span class="text-white">20 минут</span>. Главное — втянуться. Если через 20 минут не пошло — отложи. Чтение не должно быть пыткой.
+                </p>
+            </div>
+
+            <div class="glass rounded-2xl p-5 border-l-4 border-amber-500">
+                <h4 class="text-sm font-bold mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-brain text-amber-500"></i> Продуктивный хак
+                </h4>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Не понимаешь контекст? Посмотри 5-минутный разбор на YouTube перед главой. Это как смотреть фильм, зная бэкграунд персонажей — интереснее в разы.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-lg mt-16 mb-8 border-t border-white/5 pt-8 text-center">
+        <p class="text-[10px] uppercase tracking-[0.4em] text-slate-700 font-bold">
+            &copy; 2026 Проект НЕЧИТАЙКА
+        </p>
+    </footer>
+
+    <script>
+        const questions = [
+            {
+                q: "В какой реальности ты бы хотел провести вечер?",
+                ans: [
+                    { t: "В центре городских интриг и тайн", v: "A" },
+                    { t: "В усадьбе, за философским спором", v: "B" },
+                    { t: "Там, где магия мешается с реальностью", v: "V" }
+                ]
+            },
+            {
+                q: "Какой жанр в TikTok / Reels тебе ближе?",
+                ans: [
+                    { t: "Тру-крайм и психология", v: "A" },
+                    { t: "Эстетика природы и истории", v: "B" },
+                    { t: "Сюрреализм и странный юмор", v: "V" }
+                ]
+            },
+            {
+                q: "Главное качество героя книги для тебя?",
+                ans: [
+                    { t: "Сложность и внутренние демоны", v: "A" },
+                    { t: "Честность и поиск смысла", v: "B" },
+                    { t: "Загадочность и непредсказуемость", v: "V" }
+                ]
+            },
+            {
+                q: "Что тебя больше всего раздражает?",
+                ans: [
+                    { t: "Глупость и пустые разговоры", v: "A" },
+                    { t: "Несправедливость этого мира", v: "B" },
+                    { t: "Слишком обыденная реальность", v: "V" }
+                ]
+            },
+            {
+                q: "Твой идеальный финал?",
+                ans: [
+                    { t:
+
+
+"Горькая правда", v: "A" },
+                    { t: "Светлая надежда", v: "B" },
+                    { t: "Открытый финал, взрывающий мозг", v: "V" }
+                ]
+            }
+        ];
+
+        let step = 0;
+        let points = { A: 0, B: 0, V: 0 };
+
+        function startQuiz() {
+            document.getElementById('quiz-start').classList.add('hidden-section');
+            document.getElementById('quiz-active').classList.remove('hidden-section');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const current = questions[step];
+            document.getElementById('q-counter').innerText = `Вопрос ${step + 1} / 5`;
+            document.getElementById('progress').style.width = ((step + 1) * 20) + '%';
+            document.getElementById('q-text').innerText = current.q;
+            
+            const optionsBox = document.getElementById('options');
+            optionsBox.innerHTML = '';
+            
+            current.ans.forEach(opt => {
+                const b = document.createElement('button');
+                b.className = "w-full text-left p-5 rounded-2xl bg-white/5 border border-white/5 hover:border-rose-500/50 hover:bg-rose-500/5 transition-all text-xs font-medium";
+                b.innerText = opt.t;
+                b.onclick = () => handleAnswer(opt.v);
+                optionsBox.appendChild(b);
+            });
+        }
+
+        function handleAnswer(val) {
+            points[val]++;
+            step++;
+            if (step < questions.length) {
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-active').classList.add('hidden-section');
+            document.getElementById('quiz-result').classList.remove('hidden-section');
+            document.getElementById('advice-section').classList.remove('hidden-section');
+            
+            const winner = Object.keys(points).reduce((a, b) => points[a] > points[b] ? a : b);
+            const title = document.getElementById('res-title');
+            const desc = document.getElementById('res-desc');
+            const books = document.getElementById('res-books');
+
+            if (winner === 'A') {
+                title.innerText = "АНАЛИТИК";
+                desc.innerText = "Тебе нравится копаться в чужих головах и понимать, почему люди творят безумства.";
+                addBooks(books, ["Достоевский — Идиот", "Стендаль — Красное и черное"]);
+            } else if (winner === 'B') {
+                title.innerText = "ИСКАТЕЛЬ";
+                desc.innerText = "Ты ищешь в книгах ответы на большие вопросы: о жизни, смерти и чести.";
+                addBooks(books, ["Толстой — Анна Каренина", "Ремарк — Три товарища"]);
+            } else {
+                title.innerText = "МЕЧТАТЕЛЬ";
+                desc.innerText = "Для тебя чтение — это побег из реальности в миры, где всё возможно.";
+                addBooks(books, ["Булгаков — Мастер и Маргарита", "Гоголь — Шинель"]);
+            }
+        }
+
+        function addBooks(parent, list) {
+            parent.innerHTML = '';
+            list.forEach(book => {
+                const li = document.createElement('li');
+                li.className = "flex items-start gap-3";
+                li.innerHTML = `<i class="fa-solid fa-book-bookmark text-rose-500 mt-1"></i><span class="text-sm font-semibold">${book}</span>`;
+                parent.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>
